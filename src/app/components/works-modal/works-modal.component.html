@@ -52,9 +52,26 @@
       <span *ngFor="let tag of selectedWork.tags">{{ tag }}</span>
     </div>
 
-    <!-- <div class="wd-cta-row">
+    <div class="wd-cta-row">
       <button class="wd-secondary" type="button" (click)="closeModal()">Close</button>
-      <a href="#contact" class="wd-primary" (click)="scrollToContact()">Start a similar project</a>
-    </div> -->
+      <a
+        *ngIf="selectedWork.projectLink; else noProjectLink"
+        class="wd-primary"
+        [href]="selectedWork.projectLink"
+        target="_blank"
+        rel="noopener noreferrer">
+        <span>Visit Project</span>
+        <!-- <span aria-hidden="true">↗</span> -->
+      </a>
+      <ng-template #noProjectLink>
+        <button
+          class="wd-primary wd-link-unavailable"
+          type="button"
+          (click)="openUnavailableProject(selectedWork.title)">
+          <span>View Project</span>
+          <!-- <span aria-hidden="true">↗</span> -->
+        </button>
+      </ng-template>
+    </div>
   </div>
 </div>

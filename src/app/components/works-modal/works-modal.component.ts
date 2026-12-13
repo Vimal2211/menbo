@@ -37,6 +37,11 @@ export class WorksModalComponent implements OnInit, OnDestroy {
     this.modalService.closeModal();
   }
 
+  openUnavailableProject(projectTitle: string): void {
+    const title = encodeURIComponent(projectTitle);
+    window.open(`assets/project-unavailable.html?project=${title}`, '_blank', 'noopener,noreferrer');
+  }
+
   scrollToContact(): void {
     this.closeModal();
     setTimeout(() => {

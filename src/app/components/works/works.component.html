@@ -5,10 +5,23 @@
         <div class="label">Selected Work</div>
         <h2 class="section-title">Our Works</h2>
       </div>
-      <p class="section-sub">A closer look at the digital experiences we’ve built for brands that want better visibility, stronger conversions, and polished execution.</p>
+      <p class="section-sub">Explore our digital work by category. Website projects are available now, and mobile app projects can be added as they are shared.</p>
     </div>
 
-    <div class="works-grid">
+    <div class="works-categories reveal" role="tablist" aria-label="Portfolio categories">
+      <button
+        *ngFor="let category of categories"
+        type="button"
+        class="category-btn"
+        [class.active]="selectedCategory === category"
+        role="tab"
+        [attr.aria-selected]="selectedCategory === category"
+        (click)="selectCategory(category)">
+        {{ category }}
+      </button>
+    </div>
+
+    <div class="works-grid" *ngIf="displayedWorks.length > 0; else noProjects">
       <article class="work-card reveal" *ngFor="let work of displayedWorks" (click)="openWork(work.id)">
         <div class="work-visual">
           <img *ngIf="work.image; else workFallback" [src]="work.image" [alt]="work.title" />
@@ -50,7 +63,15 @@
       </article>
     </div>
 
-    <div class="works-footer">
+    <ng-template #noProjects>
+      <div class="works-empty">
+        <div class="works-empty-icon" aria-hidden="true">📱</div>
+        <h3>Mobile App Projects</h3>
+        <p>Project details have not been added yet. Share the app information and screenshots to display them here.</p>
+      </div>
+    </ng-template>
+
+    <div class="works-footer" *ngIf="filteredWorks.length > 3">
       <button class="explore-btn" type="button" (click)="toggleExploreMore()">
         {{ showAllWorks ? 'Show Less' : 'Explore More' }}
       </button>
